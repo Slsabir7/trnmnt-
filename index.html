@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shpelai Super League</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f4f4f4;
+      color: #333;
+      line-height: 1.6;
+    }
+    header {
+      background-color: #003366;
+      color: white;
+      padding: 20px;
+      text-align: center;
+      animation: fadeInDown 2s ease-out;
+    }
+    .animated-title {
+      font-size: 2.5em;
+      margin: 0;
+      animation: bounceIn 2s ease-out 1s both;
+    }
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes bounceIn {
+      0% { opacity: 0; transform: scale(0.3); }
+      50% { transform: scale(1.05); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    nav {
+      margin-top: 10px;
+    }
+    nav a {
+      color: white;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    nav a:hover {
+      text-decoration: underline;
+    }
+    main {
+      max-width: 1200px;
+      margin: 20px auto;
+      padding: 20px;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    section {
+      margin-bottom: 30px;
+    }
+    h2 {
+      border-bottom: 2px solid #007bff;
+      padding-bottom: 10px;
+    }
+    #registration h3 {
+      color: #007bff;
+    }
+    form {
+      display: flex;
+      flex-direction: column;
+    }
+    label {
+      margin-top: 10px;
+      font-weight: bold;
+    }
+    input, textarea, select, button {
+      margin-top: 5px;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    button {
+      background-color: #007bff;
+      color: white;
+      border: none;
+      cursor: pointer;
+      margin-top: 20px;
+      transition: background 0.3s;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 10px;
+      text-align: left;
+    }
+    th {
+      background-color: #007bff;
+      color: white;
+    }
+    .team-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .team-card {
+      border: 1px solid #ddd;
+      padding: 15px;
+      border-radius: 8px;
+      width: 48%;
+      min-width: 300px;
+      background: #f9f9f9;
+    }
+    .team-card img {
+      max-width: 80px;
+      height: auto;
+      margin-bottom: 10px;
+    }
+    .player-list {
+      margin-top: 10px;
+    }
+    .player {
+      margin-bottom: 5px;
+    }
+    footer {
+      background-color: #003366;
+      color: white;
+      text-align: center;
+      padding: 10px;
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+    }
+    @media (max-width: 768px) {
+      .animated-title {
+        font-size: 2em;
+      }
+      .team-card {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1 class="animated-title">Shpelai Super League</h1>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#registration">Registration</a>
+      <a href="#teams">Teams</a>
+      <a href="#schedule">Match Schedule</a>
+      <a href="#stats">Player Stats</a>
+      <a href="#points">Points Table</a>
+      <a href="#media">Media Highlights</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+  <main>
+    <section id="home">
+      <h2>Welcome to Shpelai Super League</h2>
+      <p>Stay connected with live match schedules, player stats, points tables, media highlights, and more. Register your team and submit details directly.</p>
+      <p>For support or sponsorship inquiries, contact us at <a href="mailto:sulimansl3113@gmail.com">sulimansl3113@gmail.com</a> or 0313-8351455.</p>
+    </section>
+
+    <section id="registration">
+      <h2>Team Registration</h2>
+      <p>Team captains can register here, submit player details, and upload logos or photos.</p>
+      <form id="teamForm">
+        <label for="teamName">Team Name:</label>
+        <input type="text" id="teamName" required>
+
+        <label for="captainName">Captain Name:</label>
+        <input type="text" id="captainName" required>
+
+        <label for="teamLogo">Upload Team Logo/Photo:</label>
+        <input type="file" id="teamLogo" accept="image/*" required>
+
+        <label for="players">Player Details (one per line, format: Name - Role):</label>
+        <textarea id="players" rows="5" placeholder="e.g., Ali Khan - Batsman"></textarea>
+
+        <button type="submit">Register Team</button>
+      </form>
+      <p id="regMessage"></p>
+    </section>
+
+    <section id="teams">
+      <h2>Registered Teams</h2>
+      <div class="team-list" id="teamList">
+        <!-- Teams will be dynamically added here -->
+      </div>
+    </section>
+
+    <section id="schedule">
+      <h2>Match Schedule</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Match</th>
+            <th>Venue</th>
+            <th>Time</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>2024-07-01</td>
+            <td>Shpelai Warriors vs Shpelai Strikers</td>
+            <td>Shpelai Stadium</td>
+            <td>4:00 PM</td>
+          </tr>
+          <!-- Add more rows as needed -->
+        </tbody>
+      </table>
+    </section>
+
+    <section id="stats">
+      <h2>Player Stats</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Player</th>
+            <th>Runs</th>
+            <th>Wickets</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Ali Khan</td>
+            <td>150</td>
+            <td>5</td>
+          </tr>
+          <!-- Add more rows -->
+        </tbody>
+      </table>
+    </section>
+
+    <section id="points">
+      <h2>Points Table</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Team</th>
+            <th>Points</th>
+            <th>Matches</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Shpelai Warriors</td>
+            <td>10</td>
+            <td>5</td>
+          </tr>
+          <!-- Add more rows -->
+        </tbody>
+      </table>
+    </section>
+
+    <section id="media">
+      <h2>Media Highlights</h2>
+      <div id="highlights">
+        <div class="card-image">
+          <img src="https://placehold.co/1920x1080" alt="Highlighted match scene with cricket players in action during Shpelai Super League tournament showing dramatic ball chase and crowd cheering" />
+        </div>
+        <p>Highlights video or images here.</p>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Contact Us</h2>
+      <p>Email: <a href="mailto:sulimansl3113@gmail.com">sulimansl3113@gmail.com</a></p>
+      <p>Phone: 0313-8351455</p>
+    </section>
+  </main>
+  <footer>
+    <p>&copy; 2024 Shpelai Super League. All rights reserved.</p>
+  </footer>
+
+  <script>
+    document.getElementById('teamForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const teamName = document.getElementById('teamName').value;
+      const captainName = document.getElementById('captainName').value;
+      const players = document.getElementById('players').value;
+      const fileInput = document.getElementById('teamLogo');
+      const message = document.getElementById('regMessage');
+
+      if (!teamName || !captainName || !players || !fileInput.files[0]) {
+        message.textContent = 'Please fill all fields.';
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = function(event) {
+        const logoSrc = event.target.result;
+        const teamData = { teamName, captainName, players, logoSrc };
+        const teams = JSON.parse(localStorage.getItem('teams') || '[]');
+        teams.push(teamData);
+        localStorage.setItem('teams', JSON.stringify(teams));
+        displayTeams();
+        document.getElementById('teamForm').reset();
+        message.textContent = 'Team registered successfully!';
+      };
+      reader.readAsDataURL(fileInput.files[0]);
+    });
+
+    function displayTeams() {
+      const teams = JSON.parse(localStorage.getItem('teams') || '[]');
+      const teamList = document.getElementById('teamList');
+      teamList.innerHTML = '';
+      teams.forEach(team => {
+        const card = document.createElement('div');
+        card.className = 'team-card';
+        card.innerHTML = `
+          <img src="${team.logoSrc}" alt="Logo for ${team.teamName}">
+          <h3>${team.teamName}</h3>
+          <p>Captain: ${team.captainName}</p>
+          <div class="player-list">${team.players.split('\n').map(p => `<div class="player">${p}</div>`).join('')}</div>
+        `;
+        teamList.appendChild(card);
+      });
+    }
+
+    window.onload = displayTeams;
+  </script>
+</body>
+</html>
+</content>
+</create_file>
